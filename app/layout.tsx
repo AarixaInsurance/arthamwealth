@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     'Client Login',
     'Partner Login',
   ],
+  icons: {
+    icon: '/artham-mark.png',
+    apple: '/artham-mark.png',
+  },
   openGraph: {
     title: 'Artham Wealth | Charting Wealth. Securing Legacies.',
     description:
