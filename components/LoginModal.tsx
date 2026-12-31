@@ -70,7 +70,7 @@ export default function LoginModal({
       } else {
         setStatusMessage(
           role === 'client'
-            ? `Client Login session verified for "${trimmedId}". Your Artham Wealth advisory desk will connect your live portfolio credentials shortly.`
+            ? `Client Login session verified for "${trimmedId}". Our client support desk will connect your live portfolio credentials shortly.`
             : `Partner Login session verified for "${trimmedId}". Our Partner Desk is ready to assist with onboarding and client mandates.`
         )
       }
@@ -112,7 +112,6 @@ export default function LoginModal({
           </div>
         </div>
 
-        {/* Role Switcher */}
         <div className="grid grid-cols-2 gap-1 bg-[#E8E5DC] p-1 rounded-sm mb-6">
           <button
             type="button"

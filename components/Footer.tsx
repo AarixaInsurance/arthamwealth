@@ -18,10 +18,10 @@ export default function Footer({ onOpenLogin }: FooterProps) {
 
   return (
     <footer className="bg-[#0B223D] text-[#F7F6F2] relative overflow-hidden border-t border-[#185083]/40">
-      <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full bg-[#1A96A6]/12 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-[480px] h-[480px] rounded-full bg-[#1A96A6]/12 blur-3xl pointer-events-none" />
 
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-20 lg:py-24 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-16 lg:py-20 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <div className="inline-block bg-[#F7F6F2] px-4 py-2.5 rounded-sm">
               <img
@@ -30,13 +30,14 @@ export default function Footer({ onOpenLogin }: FooterProps) {
                 className="h-14 w-auto object-contain"
               />
             </div>
-            <p className="mt-7 text-[#F7F6F2]/75 max-w-sm leading-relaxed text-base font-light">
-              Disciplined wealth distribution, fixed income structuring, and comprehensive
-              protection — helping families, NRIs, and corporates build enduring legacies.
+            <p className="mt-6 text-[#F7F6F2]/75 max-w-sm leading-relaxed text-sm font-light">
+              AMFI Registered Mutual Fund Distributor ({BRAND.arn} · EUIN: {BRAND.euin}) led
+              by <strong>{BRAND.holderName}</strong>, dedicated to goal-based investing and
+              transparent client service.
             </p>
 
             {onOpenLogin && (
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenLogin('client')}
@@ -59,7 +60,7 @@ export default function Footer({ onOpenLogin }: FooterProps) {
 
           <div className="lg:col-span-2">
             <h5 className="eyebrow text-[#11B5CA]">Navigate</h5>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-2.5">
               {NAV_LINKS.map((item) => (
                 <li key={item.id}>
                   <button
@@ -76,8 +77,8 @@ export default function Footer({ onOpenLogin }: FooterProps) {
 
           <div className="lg:col-span-3">
             <h5 className="eyebrow text-[#11B5CA]">Solutions</h5>
-            <ul className="mt-6 space-y-3">
-              {SOLUTIONS.slice(0, 6).map((sol) => (
+            <ul className="mt-5 space-y-2.5">
+              {SOLUTIONS.map((sol) => (
                 <li
                   key={sol.id}
                   className="text-[#F7F6F2]/75 text-sm flex items-center gap-2"
@@ -90,14 +91,14 @@ export default function Footer({ onOpenLogin }: FooterProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <h5 className="eyebrow text-[#11B5CA]">Connect &amp; Compliance</h5>
-            <ul className="mt-6 space-y-3 text-sm text-[#F7F6F2]/80">
+            <h5 className="eyebrow text-[#11B5CA]">Office &amp; Compliance</h5>
+            <ul className="mt-5 space-y-2.5 text-sm text-[#F7F6F2]/80">
               <li>{BRAND.phone}</li>
               <li>{BRAND.email}</li>
               <li>{BRAND.address}</li>
             </ul>
 
-            <ul className="mt-6 pt-5 border-t border-white/10 space-y-2.5 text-sm">
+            <ul className="mt-5 pt-4 border-t border-white/10 space-y-2 text-sm">
               {FOOTER_LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -112,14 +113,13 @@ export default function Footer({ onOpenLogin }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <p className="text-xs text-[#F7F6F2]/60 shrink-0">
-            © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+            © {new Date().getFullYear()} {BRAND.name} · {BRAND.arn}. All rights reserved.
           </p>
           <p className="text-xs text-[#F7F6F2]/60 max-w-3xl leading-relaxed">
-            Mutual fund investments are subject to market risks. Please read all scheme
-            related documents carefully before investing. Insurance and financing products
-            are subject to respective issuer terms, underwriting, and regulatory guidelines.
+            Mutual fund investments are subject to market risks. Read all scheme related
+            documents carefully. Past performance is not an indicator of future returns.
           </p>
         </div>
       </div>

@@ -6,18 +6,21 @@ import { BRAND, HERO_STATS } from '@/lib/constants'
 import type { LoginRole } from '@/components/Navbar'
 
 interface HeroProps {
-  onPrimary: () => void
-  onExploreStory: () => void
+  onStartJourney: () => void
+  onExploreSolutions: () => void
   onOpenLogin: (role: LoginRole) => void
 }
 
-export default function Hero({ onPrimary, onExploreStory, onOpenLogin }: HeroProps) {
+export default function Hero({
+  onStartJourney,
+  onExploreSolutions,
+  onOpenLogin,
+}: HeroProps) {
   return (
     <section
       id="home"
-      className="relative min-h-[96vh] w-full overflow-hidden bg-[#0B223D] text-[#F7F6F2] pt-20"
+      className="relative min-h-[88vh] w-full overflow-hidden bg-[#0B223D] text-[#F7F6F2] pt-20"
     >
-      {/* Ambient architectural background inspired by Artham Wealth navy, teal & gold */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -26,7 +29,6 @@ export default function Hero({ onPrimary, onExploreStory, onOpenLogin }: HeroPro
         }}
       />
 
-      {/* Rising trajectory SVG curves echoing the logo arrow */}
       <svg
         className="absolute inset-0 h-full w-full pointer-events-none opacity-25"
         viewBox="0 0 1440 860"
@@ -47,32 +49,31 @@ export default function Hero({ onPrimary, onExploreStory, onOpenLogin }: HeroPro
         />
       </svg>
 
-      {/* Subtle floating emblem watermark */}
-      <div className="hidden lg:block absolute right-14 top-36 opacity-[0.07] pointer-events-none animate-float-slow">
-        <img src={BRAND.mark} alt="" className="w-[340px] h-[340px] object-contain" />
+      <div className="hidden lg:block absolute right-14 top-32 opacity-[0.07] pointer-events-none animate-float-slow">
+        <img src={BRAND.mark} alt="" className="w-[320px] h-[320px] object-contain" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-12 pt-20 pb-20 lg:pt-28 lg:pb-28">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-12 pt-16 pb-20 lg:pt-24 lg:pb-24">
         <p className="eyebrow text-[#11B5CA]">
-          Wealth Advisory · Asset Distribution · Risk Protection
+          AMFI Registered Mutual Fund Distributor · {BRAND.arn} · EUIN {BRAND.euin}
         </p>
 
-        <h1 className="mt-6 font-serif text-[clamp(2.8rem,6.8vw,6.1rem)] leading-[0.96] tracking-tight max-w-5xl text-[#F7F6F2]">
+        <h1 className="mt-6 font-serif text-[clamp(2.7rem,6.4vw,5.8rem)] leading-[0.96] tracking-tight max-w-5xl text-[#F7F6F2]">
           Charting <em className="italic text-[#11B5CA]">Wealth.</em>
           <br />
           Securing <em className="italic text-[#D1B055]">Legacies.</em>
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg lg:text-xl text-[#F7F6F2]/85 leading-relaxed font-light">
-          Every financial journey needs clear direction and upward momentum. For individuals,
-          families, NRIs, and corporates, Artham Wealth aligns disciplined investing with
-          comprehensive protection under one trusted roof.
+        <p className="mt-7 max-w-2xl text-lg lg:text-xl text-[#F7F6F2]/85 leading-relaxed font-light">
+          Led by <strong>{BRAND.holderName}</strong>, Artham Wealth helps individuals,
+          families, and retirees align mutual fund SIPs, fixed income, and risk protection
+          with long-term life goals.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center gap-4">
           <button
             type="button"
-            onClick={onPrimary}
+            onClick={onStartJourney}
             className="group inline-flex items-center gap-3 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-all hover:scale-[1.02]"
           >
             Start Your Journey
@@ -81,15 +82,14 @@ export default function Hero({ onPrimary, onExploreStory, onOpenLogin }: HeroPro
 
           <button
             type="button"
-            onClick={onExploreStory}
+            onClick={onExploreSolutions}
             className="inline-flex items-center gap-2.5 rounded-full border border-[#F7F6F2]/35 hover:border-[#11B5CA] text-[#F7F6F2] px-6 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] backdrop-blur-sm transition-colors"
           >
             <Compass className="h-4 w-4 text-[#11B5CA]" />
-            Explore the Story
+            Explore Solutions
           </button>
         </div>
 
-        {/* Dual login quick pills */}
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <span className="text-[11px] uppercase tracking-[0.2em] text-[#F7F6F2]/60 mr-1">
             Portal Access:
@@ -112,12 +112,11 @@ export default function Hero({ onPrimary, onExploreStory, onOpenLogin }: HeroPro
           </button>
         </div>
 
-        {/* Trust strip */}
-        <div className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 max-w-4xl">
+        <div className="mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 max-w-4xl">
           {HERO_STATS.map((stat) => (
             <div key={stat.k} className="border-l-2 border-[#1A96A6]/60 pl-5">
-              <div className="font-serif text-4xl lg:text-5xl text-[#F7F6F2]">{stat.k}</div>
-              <div className="mt-1 text-xs uppercase tracking-[0.16em] text-[#F7F6F2]/70">
+              <div className="font-serif text-3xl lg:text-4xl text-[#F7F6F2]">{stat.k}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.15em] text-[#F7F6F2]/70">
                 {stat.v}
               </div>
             </div>

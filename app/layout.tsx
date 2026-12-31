@@ -18,24 +18,23 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Artham Wealth | Charting Wealth. Securing Legacies.',
+  title: 'Artham Wealth | AMFI Registered Mutual Fund Distributor (ARN-99986)',
   description:
-    'Artham Wealth — Wealth advisory, mutual fund distribution, SIP planning, PMS, AIF, corporate fixed income, GIFT City solutions, and comprehensive insurance protection for individuals, HNIs, NRIs, and corporates.',
+    'Artham Wealth — AMFI Registered Mutual Fund Distributor (ARN-99986 | EUIN: E120107) offering goal-based SIP planning, mutual fund distribution, retirement SWP, fixed income, and protection solutions.',
   keywords: [
     'Artham Wealth',
-    'Wealth Management India',
-    'Mutual Funds',
+    'Mutual Fund Distributor',
+    'ARN-99986',
     'SIP Planning',
-    'Portfolio Management Services',
-    'Corporate Deposits and Bonds',
-    'Insurance Advisory',
+    'SWP Income',
+    'Bonds and Corporate FDs',
     'Client Login',
     'Partner Login',
   ],
   openGraph: {
     title: 'Artham Wealth | Charting Wealth. Securing Legacies.',
     description:
-      'Disciplined wealth creation, risk protection, and dedicated Client & Partner portals.',
+      'Disciplined mutual fund distribution, financial calculators, and Client & Partner portals.',
     siteName: 'Artham Wealth',
     locale: 'en_IN',
     type: 'website',

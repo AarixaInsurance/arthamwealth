@@ -1,17 +1,16 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { Menu, X, UserCheck, Briefcase, ArrowUpRight } from 'lucide-react'
+import { Menu, X, UserCheck, Briefcase } from 'lucide-react'
 import { BRAND, NAV_LINKS } from '@/lib/constants'
 
 export type LoginRole = 'client' | 'partner'
 
 interface NavbarProps {
   onOpenLogin: (role: LoginRole) => void
-  onScheduleClick: () => void
 }
 
-export default function Navbar({ onOpenLogin, onScheduleClick }: NavbarProps) {
+export default function Navbar({ onOpenLogin }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -51,7 +50,7 @@ export default function Navbar({ onOpenLogin, onScheduleClick }: NavbarProps) {
           />
         </a>
 
-        <nav className="hidden xl:flex items-center gap-7" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <button
               key={item.id}
@@ -64,7 +63,7 @@ export default function Navbar({ onOpenLogin, onScheduleClick }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenLogin('client')}
@@ -81,15 +80,6 @@ export default function Navbar({ onOpenLogin, onScheduleClick }: NavbarProps) {
           >
             <Briefcase className="h-3.5 w-3.5" />
             Partner Login
-          </button>
-
-          <button
-            type="button"
-            onClick={onScheduleClick}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#C9A23F] hover:bg-[#B38C2D] text-[#0B223D] text-[12px] font-bold uppercase tracking-[0.13em] px-4 py-2.5 transition-all"
-          >
-            Talk to Advisor
-            <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -143,18 +133,6 @@ export default function Navbar({ onOpenLogin, onScheduleClick }: NavbarProps) {
               Partner Login
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false)
-              onScheduleClick()
-            }}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A23F] text-[#0B223D] text-xs font-bold uppercase tracking-[0.15em] px-5 py-3.5"
-          >
-            Talk to an Advisor
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
         </div>
       )}
     </header>

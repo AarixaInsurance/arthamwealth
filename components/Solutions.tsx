@@ -4,26 +4,15 @@ import React from 'react'
 import {
   TrendingUp,
   PiggyBank,
-  Briefcase,
   Layers,
+  Clock,
   Landmark,
-  Globe,
-  HeartPulse,
   ShieldCheck,
   ArrowRight,
 } from 'lucide-react'
 import { SOLUTIONS } from '@/lib/constants'
 
-const ICONS = [
-  TrendingUp,
-  PiggyBank,
-  Briefcase,
-  Layers,
-  Landmark,
-  Globe,
-  HeartPulse,
-  ShieldCheck,
-]
+const ICONS = [TrendingUp, PiggyBank, Layers, Clock, Landmark, ShieldCheck]
 
 interface SolutionsProps {
   onSelectSolution: (title: string) => void
@@ -35,36 +24,28 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
       id="solutions"
       className="bg-[#0B223D] text-[#F7F6F2] relative overflow-hidden"
     >
-      <div className="absolute -top-32 -right-32 w-[460px] h-[460px] rounded-full bg-[#1A96A6]/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] rounded-full bg-[#C9A23F]/10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#1A96A6]/15 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -left-32 w-[420px] h-[420px] rounded-full bg-[#C9A23F]/10 blur-3xl pointer-events-none" />
 
-      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12 py-24 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12 py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-[#11B5CA]">Our Solutions</p>
-            <h2 className="mt-6 font-serif text-5xl lg:text-7xl leading-[0.98] tracking-tight">
-              End-to-end financial <em className="italic text-[#D1B055]">solutions</em>
+            <h2 className="mt-5 font-serif text-4xl lg:text-6xl leading-[1.0] tracking-tight">
+              Structured financial <em className="italic text-[#D1B055]">solutions</em>
               <br />
-              for wealth creation &amp; protection.
+              for every stage of life.
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-base lg:text-lg text-[#F7F6F2]/80 leading-relaxed">
-              Investment distribution, fixed income, global access, and risk protection —
-              curated for individuals, HNIs, NRIs, and corporate treasuries across India.
+            <p className="text-base text-[#F7F6F2]/80 leading-relaxed">
+              Mutual fund distribution, goal-based SIPs, fixed income, and family risk
+              protection — structured cleanly for individuals, families, and retirees.
             </p>
-            <button
-              type="button"
-              onClick={() => onSelectSolution('Mutual Funds')}
-              className="mt-6 inline-flex items-center gap-2 border border-[#D1B055]/60 hover:border-[#D1B055] hover:bg-[#D1B055] hover:text-[#0B223D] text-[#F7F6F2] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
-            >
-              Talk to an Advisor
-              <ArrowRight className="h-4 w-4" />
-            </button>
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#F7F6F2]/15">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#F7F6F2]/15">
           {SOLUTIONS.map((sol, idx) => {
             const Icon = ICONS[idx % ICONS.length]
             return (
@@ -79,7 +60,7 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
                     className="h-7 w-7 text-[#11B5CA] group-hover:text-[#D1B055] transition-colors"
                     strokeWidth={1.5}
                   />
-                  <h3 className="mt-6 font-serif text-2xl lg:text-3xl leading-tight text-[#F7F6F2]">
+                  <h3 className="mt-5 font-serif text-2xl lg:text-3xl leading-tight text-[#F7F6F2]">
                     {sol.title}
                   </h3>
                   <p className="mt-3 text-sm text-[#F7F6F2]/75 leading-relaxed">{sol.desc}</p>
@@ -93,7 +74,7 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
                   </ul>
                 </div>
                 <div className="mt-6 text-xs uppercase tracking-[0.18em] text-[#11B5CA] group-hover:text-[#D1B055] transition-colors flex items-center gap-1.5">
-                  Explore mandate <ArrowRight className="h-3.5 w-3.5" />
+                  Request details <ArrowRight className="h-3.5 w-3.5" />
                 </div>
               </button>
             )

@@ -5,18 +5,19 @@ export default function PrivacyPolicyPage() {
     <LegalPageShell eyebrow="Data & Trust" title="Privacy Policy">
       <p>
         Artham Wealth respects the confidentiality of every client, visitor, and partner.
-        Information submitted through consultation forms, meeting requests, or newsletter
-        signups (such as your name, email address, phone number, and investment interest)
-        is used solely to respond to your inquiry and deliver requested advisory support.
+        Information submitted through consultation forms or portal access requests (such as
+        your name, email address, phone number, and investment objective) is used solely to
+        respond to your inquiry and facilitate KYC or mutual fund transactions.
       </p>
       <p>
-        We do not sell, rent, or trade personal contact details to third parties. Data
+        We never sell, rent, or trade personal contact details to third parties. Data
         shared for KYC verification, onboarding, or transaction execution is processed only
-        through authorised financial market infrastructure and regulated institutions.
+        through authorised Registrar &amp; Transfer Agents and regulated market
+        infrastructure.
       </p>
       <p>
-        For questions or requests regarding your personal information, write to{' '}
-        <span className="font-semibold text-[#133155]">info@arthamwealth.com</span>.
+        For questions regarding your personal information, write to{' '}
+        <span className="font-semibold text-[#133155]">barendra.karmakar@gmail.com</span>.
       </p>
     </LegalPageShell>
   )

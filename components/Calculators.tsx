@@ -1,10 +1,10 @@
 'use client'
 
 import React, { useMemo, useState } from 'react'
-import { Calculator, IndianRupee, TrendingUp, Landmark, GraduationCap, ArrowRight } from 'lucide-react'
+import { Calculator, TrendingUp, Landmark, Wallet, GraduationCap, ArrowRight } from 'lucide-react'
 
 function formatINR(n: number): string {
-  if (!Number.isFinite(n)) return '₹0'
+  if (!Number.isFinite(n) || n < 0) return '₹0'
   return '₹' + Math.round(n).toLocaleString('en-IN')
 }
 
@@ -49,7 +49,7 @@ function SliderRow({ label, value, min, max, step, onChange, suffix, id }: Slide
   )
 }
 
-type CalcTab = 'sip' | 'lumpsum' | 'emi' | 'goal'
+type CalcTab = 'sip' | 'lumpsum' | 'swp' | 'goal'
 
 interface CalculatorsProps {
   onBuildPlan: (interest: string) => void
@@ -68,12 +68,13 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
   const [lumpYears, setLumpYears] = useState(10)
   const [lumpRate, setLumpRate] = useState(12)
 
-  // EMI
-  const [loan, setLoan] = useState(2500000)
-  const [emiRate, setEmiRate] = useState(9)
-  const [emiYears, setEmiYears] = useState(20)
+  // SWP
+  const [swpCorpus, setSwpCorpus] = useState(5000000)
+  const [swpMonthly, setSwpMonthly] = useState(35000)
+  const [swpRate, setSwpRate] = useState(8)
+  const [swpYears, setSwpYears] = useState(15)
 
-  // Goal (Retirement / Child Future)
+  // Goal (Retirement / Child Education)
   const [goalType, setGoalType] = useState<'Retirement' | 'Child Education'>('Retirement')
   const [goalTargetToday, setGoalTargetToday] = useState(5000000)
   const [goalYears, setGoalYears] = useState(15)
@@ -93,13 +94,22 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
     return { fv, invested: lumpAmount, gains: fv - lumpAmount }
   }, [lumpAmount, lumpYears, lumpRate])
 
-  const emi = useMemo(() => {
-    const n = emiYears * 12
-    const r = emiRate / 12 / 100
-    const emiVal = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)
-    const total = emiVal * n
-    return { emi: emiVal, total, interest: total - loan }
-  }, [loan, emiRate, emiYears])
+  const swp = useMemo(() => {
+    const months = swpYears * 12
+    const r = swpRate / 100 / 12
+    let balance = swpCorpus
+    let withdrawn = 0
+    for (let i = 0; i < months; i++) {
+      balance = balance * (1 + r) - swpMonthly
+      if (balance <= 0) {
+        withdrawn += Math.max(0, swpMonthly + balance)
+        balance = 0
+        break
+      }
+      withdrawn += swpMonthly
+    }
+    return { remaining: balance, withdrawn }
+  }, [swpCorpus, swpMonthly, swpRate, swpYears])
 
   const goal = useMemo(() => {
     const futureCorpus = goalTargetToday * Math.pow(1 + goalInflation / 100, goalYears)
@@ -111,30 +121,29 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
   return (
     <section id="calculators" className="bg-[#F7F6F2] relative">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-24 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-[#1A96A6]">Plan Your Numbers</p>
-            <h2 className="mt-6 font-serif text-5xl lg:text-7xl text-[#133155] leading-[0.98] tracking-tight">
-              Visualise your <em className="italic text-[#1A96A6]">growth</em>
+            <h2 className="mt-5 font-serif text-4xl lg:text-6xl text-[#133155] leading-[1.0] tracking-tight">
+              Visualise your <em className="italic text-[#1A96A6]">compounding</em>
               <br />
               before you invest.
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-base lg:text-lg text-[#4B6178] leading-relaxed">
-              Interactive calculators for SIPs, lump-sum compounding, loan EMIs,
-              retirement corpus, and child education goals.
+            <p className="text-base text-[#4B6178] leading-relaxed">
+              Interactive calculators for SIPs, lump-sum investments, SWP monthly cash flow,
+              and inflation-adjusted retirement or education targets.
             </p>
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="mt-12 flex flex-wrap gap-2 border-b border-[#DDD9CE]" role="tablist">
+        <div className="mt-10 flex flex-wrap gap-2 border-b border-[#DDD9CE]" role="tablist">
           {[
             { id: 'sip' as const, label: 'SIP Calculator', icon: TrendingUp },
-            { id: 'lumpsum' as const, label: 'Wealth Planner', icon: Landmark },
-            { id: 'emi' as const, label: 'EMI Calculator', icon: IndianRupee },
+            { id: 'lumpsum' as const, label: 'Lumpsum', icon: Landmark },
+            { id: 'swp' as const, label: 'SWP Income', icon: Wallet },
             { id: 'goal' as const, label: 'Retirement & Child', icon: GraduationCap },
           ].map((t) => (
             <button
@@ -157,7 +166,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
         {tab === 'sip' && (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-12 space-y-8">
+            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-10 space-y-7">
               <div className="flex items-center gap-3">
                 <Calculator className="h-5 w-5 text-[#1A96A6]" />
                 <h3 className="font-serif text-3xl text-[#133155]">Systematic Investment Plan</h3>
@@ -193,20 +202,19 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               />
             </div>
 
-            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-12 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <p className="eyebrow text-[#11B5CA]">Projected Outcome</p>
-                <div className="mt-6">
+                <div className="mt-5">
                   <div className="text-xs uppercase tracking-[0.18em] text-[#F7F6F2]/60">
                     Future Value
                   </div>
-                  <div className="mt-2 font-serif text-5xl lg:text-6xl text-[#F7F6F2]">
+                  <div className="mt-2 font-serif text-5xl text-[#F7F6F2]">
                     {formatINR(sip.fv)}
                   </div>
                 </div>
 
-                {/* Invested vs Gains visual bar */}
-                <div className="mt-8 h-2.5 w-full rounded-full bg-white/10 overflow-hidden flex">
+                <div className="mt-7 h-2.5 w-full rounded-full bg-white/10 overflow-hidden flex">
                   <div
                     className="bg-[#1A96A6] h-full"
                     style={{ width: `${Math.round((sip.invested / sip.fv) * 100)}%` }}
@@ -214,7 +222,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
                   <div className="bg-[#D1B055] h-full flex-1" />
                 </div>
 
-                <div className="mt-8 grid grid-cols-2 gap-6">
+                <div className="mt-7 grid grid-cols-2 gap-6">
                   <div>
                     <div className="text-xs uppercase tracking-[0.16em] text-[#11B5CA]">
                       Total Invested
@@ -234,10 +242,10 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
               <button
                 type="button"
-                onClick={() => onBuildPlan('SIP Planning')}
-                className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+                onClick={() => onBuildPlan('Systematic Investment Plans')}
+                className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
-                Build This Plan <ArrowRight className="h-4 w-4" />
+                Start This Plan <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -245,18 +253,18 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
         {tab === 'lumpsum' && (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-12 space-y-8">
+            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-10 space-y-7">
               <div className="flex items-center gap-3">
                 <Landmark className="h-5 w-5 text-[#1A96A6]" />
-                <h3 className="font-serif text-3xl text-[#133155]">Lump-Sum Wealth Planner</h3>
+                <h3 className="font-serif text-3xl text-[#133155]">Lump-Sum Planner</h3>
               </div>
               <SliderRow
                 id="lump-amount"
                 label="One-Time Investment"
                 value={lumpAmount}
-                min={50000}
+                min={25000}
                 max={10000000}
-                step={50000}
+                step={25000}
                 onChange={setLumpAmount}
               />
               <SliderRow
@@ -281,18 +289,16 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               />
             </div>
 
-            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-12 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-10 flex flex-col justify-between">
               <div>
-                <p className="eyebrow text-[#11B5CA]">Projected Wealth</p>
-                <div className="mt-6">
+                <p className="eyebrow text-[#11B5CA]">Projected Value</p>
+                <div className="mt-5">
                   <div className="text-xs uppercase tracking-[0.18em] text-[#F7F6F2]/60">
                     Future Value
                   </div>
-                  <div className="mt-2 font-serif text-5xl lg:text-6xl">
-                    {formatINR(lumpsum.fv)}
-                  </div>
+                  <div className="mt-2 font-serif text-5xl">{formatINR(lumpsum.fv)}</div>
                 </div>
-                <div className="mt-10 grid grid-cols-2 gap-6">
+                <div className="mt-8 grid grid-cols-2 gap-6">
                   <div>
                     <div className="text-xs uppercase tracking-[0.16em] text-[#11B5CA]">
                       Principal
@@ -312,7 +318,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               <button
                 type="button"
                 onClick={() => onBuildPlan('Mutual Funds')}
-                className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+                className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
                 Plan Allocation <ArrowRight className="h-4 w-4" />
               </button>
@@ -320,71 +326,84 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
           </div>
         )}
 
-        {tab === 'emi' && (
+        {tab === 'swp' && (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-12 space-y-8">
+            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-10 space-y-7">
               <div className="flex items-center gap-3">
-                <IndianRupee className="h-5 w-5 text-[#1A96A6]" />
-                <h3 className="font-serif text-3xl text-[#133155]">EMI Calculator</h3>
+                <Wallet className="h-5 w-5 text-[#1A96A6]" />
+                <h3 className="font-serif text-3xl text-[#133155]">
+                  Systematic Withdrawal Plan (SWP)
+                </h3>
               </div>
               <SliderRow
-                id="emi-loan"
-                label="Loan Amount"
-                value={loan}
-                min={100000}
-                max={20000000}
-                step={50000}
-                onChange={setLoan}
+                id="swp-corpus"
+                label="Initial Corpus"
+                value={swpCorpus}
+                min={500000}
+                max={30000000}
+                step={250000}
+                onChange={setSwpCorpus}
               />
               <SliderRow
-                id="emi-rate"
-                label="Interest Rate"
-                value={emiRate}
-                min={5}
-                max={18}
-                step={0.1}
-                suffix="%"
-                onChange={setEmiRate}
+                id="swp-monthly"
+                label="Monthly Withdrawal"
+                value={swpMonthly}
+                min={5000}
+                max={250000}
+                step={2500}
+                onChange={setSwpMonthly}
               />
-              <SliderRow
-                id="emi-years"
-                label="Loan Tenure"
-                value={emiYears}
-                min={1}
-                max={30}
-                step={1}
-                suffix="yr"
-                onChange={setEmiYears}
-              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <SliderRow
+                  id="swp-rate"
+                  label="Expected Return"
+                  value={swpRate}
+                  min={4}
+                  max={14}
+                  step={0.5}
+                  suffix="%"
+                  onChange={setSwpRate}
+                />
+                <SliderRow
+                  id="swp-years"
+                  label="Withdrawal Duration"
+                  value={swpYears}
+                  min={1}
+                  max={30}
+                  step={1}
+                  suffix="yr"
+                  onChange={setSwpYears}
+                />
+              </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-12 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-10 flex flex-col justify-between">
               <div>
-                <p className="eyebrow text-[#11B5CA]">Monthly EMI</p>
-                <div className="mt-3 font-serif text-5xl lg:text-6xl">{formatINR(emi.emi)}</div>
-                <div className="mt-10 grid grid-cols-2 gap-6">
+                <p className="eyebrow text-[#11B5CA]">Remaining Corpus ({swpYears} Yrs)</p>
+                <div className="mt-4 font-serif text-5xl">{formatINR(swp.remaining)}</div>
+                <div className="mt-8 grid grid-cols-2 gap-6">
                   <div>
-                    <div className="text-xs uppercase tracking-[0.16em] text-[#D1B055]">
-                      Total Interest
+                    <div className="text-xs uppercase tracking-[0.16em] text-[#11B5CA]">
+                      Initial Corpus
                     </div>
-                    <div className="mt-1 font-serif text-2xl text-[#D1B055]">
-                      {formatINR(emi.interest)}
-                    </div>
+                    <div className="mt-1 font-serif text-2xl">{formatINR(swpCorpus)}</div>
                   </div>
                   <div>
-                    <div className="text-xs uppercase tracking-[0.16em] text-[#F7F6F2]/60">
-                      Total Payable
+                    <div className="text-xs uppercase tracking-[0.16em] text-[#D1B055]">
+                      Total Withdrawn
                     </div>
-                    <div className="mt-1 font-serif text-2xl">{formatINR(emi.total)}</div>
+                    <div className="mt-1 font-serif text-2xl text-[#D1B055]">
+                      {formatINR(swp.withdrawn)}
+                    </div>
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => onBuildPlan('Loans & Financial Solutions')}
-                className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-[#1A96A6] hover:bg-[#147A88] text-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+                onClick={() => onBuildPlan('Retirement & SWP Income')}
+                className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
-                Discuss Financing <ArrowRight className="h-4 w-4" />
+                Plan Retirement Cashflow <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -392,7 +411,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
         {tab === 'goal' && (
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-12 space-y-8">
+            <div className="lg:col-span-7 bg-white border border-[#DDD9CE] p-8 lg:p-10 space-y-7">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <GraduationCap className="h-5 w-5 text-[#1A96A6]" />
@@ -458,7 +477,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-12 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-[#0B223D] text-[#F7F6F2] p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <p className="eyebrow text-[#11B5CA]">Inflation-Adjusted Target</p>
                 <div className="mt-4">
@@ -481,9 +500,9 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               <button
                 type="button"
                 onClick={() => onBuildPlan(goalType)}
-                className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+                className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
-                Create Goal Roadmap <ArrowRight className="h-4 w-4" />
+                Create Goal Plan <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>

@@ -10,15 +10,16 @@ export default function DisclaimerPage() {
         indicative of future returns.
       </p>
       <p>
-        Information, calculators, and articles published on this website are for educational
-        and informational purposes only and do not constitute an offer, solicitation, or
-        personalised tax or legal advice. Prospective investors should assess their risk
-        profile, liquidity needs, and investment horizon before taking any financial decision.
+        Information and calculators published on this website are for educational and
+        planning purposes only and do not constitute a guarantee of returns or an offer or
+        solicitation. Prospective investors should review their risk appetite, liquidity
+        needs, and investment horizon before making any financial decision.
       </p>
       <p>
-        Insurance, corporate fixed deposits, bonds, PMS, AIF, and financing solutions are
-        subject to the terms, conditions, underwriting criteria, and regulatory disclosures
-        of the respective product issuers.
+        Artham Wealth (ARN-99986 | EUIN: E120107), led by Barendra Narayan Karmakar, acts
+        strictly as an AMFI-registered Mutual Fund Distributor providing mutual fund
+        distribution and execution services. Insurance and fixed-income products are
+        subject to the terms and regulatory conditions of the respective issuers.
       </p>
     </LegalPageShell>
   )
