@@ -9,8 +9,10 @@ export const BRAND = {
   phone: '+91 98044 21440',
   email: 'barendra.karmakar@gmail.com',
   address: 'GA 85, 837 Rajdanga Main Road, Kolkata - 700107',
-  clientPortalUrl: process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL || '',
-  partnerPortalUrl: process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL || '',
+  clientPortalUrl:
+    process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL || 'https://fundwell.wealthsys.app/',
+  partnerPortalUrl:
+    process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL || 'https://mfd.wealthspaze.com/',
 }
 
 export const NAV_LINKS = [

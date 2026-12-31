@@ -3,19 +3,13 @@
 import React from 'react'
 import { ArrowRight, Briefcase, Compass, UserCheck } from 'lucide-react'
 import { BRAND, HERO_STATS } from '@/lib/constants'
-import type { LoginRole } from '@/components/Navbar'
 
 interface HeroProps {
   onStartJourney: () => void
   onExploreSolutions: () => void
-  onOpenLogin: (role: LoginRole) => void
 }
 
-export default function Hero({
-  onStartJourney,
-  onExploreSolutions,
-  onOpenLogin,
-}: HeroProps) {
+export default function Hero({ onStartJourney, onExploreSolutions }: HeroProps) {
   return (
     <section
       id="home"
@@ -94,22 +88,24 @@ export default function Hero({
           <span className="text-[11px] uppercase tracking-[0.2em] text-[#F7F6F2]/60 mr-1">
             Portal Access:
           </span>
-          <button
-            type="button"
-            onClick={() => onOpenLogin('client')}
+          <a
+            href={BRAND.clientPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#1A96A6] border border-white/20 text-[#F7F6F2] px-4 py-2 text-xs font-semibold tracking-wide transition-colors"
           >
             <UserCheck className="h-3.5 w-3.5 text-[#11B5CA]" />
             Client Login
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenLogin('partner')}
+          </a>
+          <a
+            href={BRAND.partnerPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#C9A23F] hover:text-[#0B223D] border border-white/20 text-[#F7F6F2] px-4 py-2 text-xs font-semibold tracking-wide transition-colors"
           >
             <Briefcase className="h-3.5 w-3.5 text-[#D1B055]" />
             Partner Login
-          </button>
+          </a>
         </div>
 
         <div className="mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 max-w-4xl">

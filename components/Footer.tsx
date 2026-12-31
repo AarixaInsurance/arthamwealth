@@ -4,13 +4,8 @@ import React from 'react'
 import Link from 'next/link'
 import { Briefcase, UserCheck, Compass } from 'lucide-react'
 import { BRAND, FOOTER_LEGAL_LINKS, NAV_LINKS, SOLUTIONS } from '@/lib/constants'
-import type { LoginRole } from '@/components/Navbar'
 
-interface FooterProps {
-  onOpenLogin?: (role: LoginRole) => void
-}
-
-export default function Footer({ onOpenLogin }: FooterProps) {
+export default function Footer() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -36,26 +31,26 @@ export default function Footer({ onOpenLogin }: FooterProps) {
               transparent client service.
             </p>
 
-            {onOpenLogin && (
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenLogin('client')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#11B5CA]/60 hover:bg-[#1A96A6] text-[#F7F6F2] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
-                >
-                  <UserCheck className="h-3.5 w-3.5" />
-                  Client Login
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenLogin('partner')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors"
-                >
-                  <Briefcase className="h-3.5 w-3.5" />
-                  Partner Login
-                </button>
-              </div>
-            )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={BRAND.clientPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#11B5CA]/60 hover:bg-[#1A96A6] text-[#F7F6F2] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+              >
+                <UserCheck className="h-3.5 w-3.5" />
+                Client Login
+              </a>
+              <a
+                href={BRAND.partnerPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+              >
+                <Briefcase className="h-3.5 w-3.5" />
+                Partner Login
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-2">

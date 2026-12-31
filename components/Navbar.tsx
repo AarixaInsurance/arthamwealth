@@ -4,13 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { Menu, X, UserCheck, Briefcase } from 'lucide-react'
 import { BRAND, NAV_LINKS } from '@/lib/constants'
 
-export type LoginRole = 'client' | 'partner'
-
-interface NavbarProps {
-  onOpenLogin: (role: LoginRole) => void
-}
-
-export default function Navbar({ onOpenLogin }: NavbarProps) {
+export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -64,23 +58,25 @@ export default function Navbar({ onOpenLogin }: NavbarProps) {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenLogin('client')}
+          <a
+            href={BRAND.clientPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-[#133155] text-[#133155] hover:bg-[#133155] hover:text-[#F7F6F2] text-[12px] font-semibold uppercase tracking-[0.13em] px-4 py-2.5 transition-all"
           >
             <UserCheck className="h-3.5 w-3.5" />
             Client Login
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onOpenLogin('partner')}
+          <a
+            href={BRAND.partnerPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#1A96A6] hover:bg-[#147A88] text-white text-[12px] font-semibold uppercase tracking-[0.13em] px-4 py-2.5 transition-all"
           >
             <Briefcase className="h-3.5 w-3.5" />
             Partner Login
-          </button>
+          </a>
         </div>
 
         <button
@@ -110,28 +106,26 @@ export default function Navbar({ onOpenLogin }: NavbarProps) {
           </div>
 
           <div className="pt-3 border-t border-[#DDD9CE] grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenLogin('client')
-              }}
+            <a
+              href={BRAND.clientPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[#133155] text-[#133155] text-xs font-semibold uppercase tracking-[0.14em] px-4 py-3"
             >
               <UserCheck className="h-4 w-4" />
               Client Login
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenLogin('partner')
-              }}
+            </a>
+            <a
+              href={BRAND.partnerPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1A96A6] text-white text-xs font-semibold uppercase tracking-[0.14em] px-4 py-3"
             >
               <Briefcase className="h-4 w-4" />
               Partner Login
-            </button>
+            </a>
           </div>
         </div>
       )}
