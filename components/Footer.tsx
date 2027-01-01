@@ -36,8 +36,8 @@ export default function Footer() {
               />
             </div>
             <p className="mt-6 text-[#F7F6F2]/75 max-w-sm leading-relaxed text-sm font-light">
-              AMFI Registered Mutual Fund Distributor ({BRAND.arn} · EUIN: {BRAND.euin}) led
-              by <strong>{BRAND.holderName}</strong>, dedicated to goal-based investing and
+              AMFI Registered Mutual Fund Distributor led by{' '}
+              <strong>{BRAND.holderName}</strong>, dedicated to goal-based investing and
               transparent client service.
             </p>
 
@@ -122,7 +122,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <p className="text-xs text-[#F7F6F2]/60 shrink-0">
-            © {new Date().getFullYear()} {BRAND.name} · {BRAND.arn}. All rights reserved.
+            © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
           <p className="text-xs text-[#F7F6F2]/60 max-w-3xl leading-relaxed">
             Mutual fund investments are subject to market risks. Read all scheme related
