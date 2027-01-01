@@ -170,7 +170,11 @@ export default function SolutionDetailPage({
               )}
               <Link
                 href={`/?topic=${encodeURIComponent(
-                  solution.id === 'loans' ? 'Home Loan' : solution.title
+                  solution.id === 'loans'
+                    ? 'Home Loan'
+                    : solution.id === 'insurance'
+                      ? 'Life & Asset Protection'
+                      : solution.title
                 )}#contact`}
                 className="inline-flex items-center gap-2 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] transition-colors"
               >

@@ -499,7 +499,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
               </div>
               <button
                 type="button"
-                onClick={() => onBuildPlan(goalType)}
+                onClick={() => onBuildPlan(`${goalType} Planning`)}
                 className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
                 Create Goal Plan <ArrowRight className="h-4 w-4" />

@@ -343,13 +343,14 @@ export const CONTACT_TOPICS = [
   'Hybrid & Dynamic Allocation',
   'Retirement & SWP Income',
   'Bonds & Corporate Deposits',
-  'Life, Health & Asset Protection',
+  'Life & Asset Protection',
+  'Health Insurance',
   'IncomeTax & GST Calculation Filing',
   'Home Loan',
   'Project Loan',
   'Personal Loan',
-  'Retirement',
-  'Child Education',
+  'Retirement Planning',
+  'Child Education Planning',
   'Client Portal Access',
 ]
 
