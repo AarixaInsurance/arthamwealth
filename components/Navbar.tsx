@@ -1,12 +1,16 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { Menu, X, UserCheck, Briefcase } from 'lucide-react'
 import { BRAND, NAV_LINKS } from '@/lib/constants'
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -15,10 +19,16 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollTo = (id: string) => {
+  const navigateTo = (id: string) => {
     setMobileOpen(false)
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (pathname === '/') {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+    }
+    router.push(id === 'home' ? '/' : `/#${id}`)
   }
 
   return (
@@ -28,28 +38,20 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10 h-20 flex items-center justify-between gap-4">
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault()
-            scrollTo('home')
-          }}
-          className="flex items-center shrink-0"
-          aria-label="Artham Wealth Home"
-        >
+        <Link href="/" className="flex items-center shrink-0" aria-label="Artham Wealth Home">
           <img
             src={BRAND.logo}
             alt="Artham Wealth"
             className="h-12 sm:h-13 w-auto object-contain"
           />
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => scrollTo(item.id)}
+              onClick={() => navigateTo(item.id)}
               className="relative text-[12px] uppercase tracking-[0.16em] font-semibold text-[#133155] hover:text-[#1A96A6] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[#C9A23F] after:transition-all"
             >
               {item.label}
@@ -97,7 +99,7 @@ export default function Navbar() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => scrollTo(item.id)}
+                onClick={() => navigateTo(item.id)}
                 className="text-left text-sm uppercase tracking-[0.16em] font-semibold text-[#133155] hover:text-[#1A96A6] py-1"
               >
                 {item.label}

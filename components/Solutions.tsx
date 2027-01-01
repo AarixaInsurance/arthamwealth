@@ -1,6 +1,5 @@
-'use client'
-
 import React from 'react'
+import Link from 'next/link'
 import {
   TrendingUp,
   PiggyBank,
@@ -14,11 +13,7 @@ import { SOLUTIONS } from '@/lib/constants'
 
 const ICONS = [TrendingUp, PiggyBank, Layers, Clock, Landmark, ShieldCheck]
 
-interface SolutionsProps {
-  onSelectSolution: (title: string) => void
-}
-
-export default function Solutions({ onSelectSolution }: SolutionsProps) {
+export default function Solutions() {
   return (
     <section
       id="solutions"
@@ -40,7 +35,7 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
           <div className="lg:col-span-5">
             <p className="text-base text-[#F7F6F2]/80 leading-relaxed">
               Mutual fund distribution, goal-based SIPs, fixed income, and family risk
-              protection — structured cleanly for individuals, families, and retirees.
+              protection — select any card to see more details.
             </p>
           </div>
         </div>
@@ -49,10 +44,9 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
           {SOLUTIONS.map((sol, idx) => {
             const Icon = ICONS[idx % ICONS.length]
             return (
-              <button
+              <Link
                 key={sol.id}
-                type="button"
-                onClick={() => onSelectSolution(sol.title)}
+                href={`/solutions/${sol.id}`}
                 className="text-left group bg-[#0B223D] p-8 lg:p-10 hover:bg-[#133155] transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
@@ -73,10 +67,10 @@ export default function Solutions({ onSelectSolution }: SolutionsProps) {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6 text-xs uppercase tracking-[0.18em] text-[#11B5CA] group-hover:text-[#D1B055] transition-colors flex items-center gap-1.5">
-                  Request details <ArrowRight className="h-3.5 w-3.5" />
+                <div className="mt-6 text-xs uppercase tracking-[0.18em] text-[#11B5CA] group-hover:text-[#D1B055] transition-colors flex items-center gap-1.5 font-semibold">
+                  See more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
-              </button>
+              </Link>
             )
           })}
         </div>

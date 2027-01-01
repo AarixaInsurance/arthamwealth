@@ -34,7 +34,7 @@ export default function HomePage() {
 
       <StoryChapters />
 
-      <Solutions onSelectSolution={(title) => jumpToContact(title)} />
+      <Solutions />
 
       <Calculators onBuildPlan={(interest) => jumpToContact(interest)} />
 

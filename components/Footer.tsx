@@ -2,13 +2,23 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { Briefcase, UserCheck, Compass } from 'lucide-react'
 import { BRAND, FOOTER_LEGAL_LINKS, NAV_LINKS, SOLUTIONS } from '@/lib/constants'
 
 export default function Footer() {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const navigateTo = (id: string) => {
+    if (pathname === '/') {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    router.push(id === 'home' ? '/' : `/#${id}`)
   }
 
   return (
@@ -60,7 +70,7 @@ export default function Footer() {
                 <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => scrollTo(item.id)}
+                    onClick={() => navigateTo(item.id)}
                     className="text-[#F7F6F2]/75 hover:text-[#D1B055] text-sm transition-colors"
                   >
                     {item.label}
@@ -74,12 +84,14 @@ export default function Footer() {
             <h5 className="eyebrow text-[#11B5CA]">Solutions</h5>
             <ul className="mt-5 space-y-2.5">
               {SOLUTIONS.map((sol) => (
-                <li
-                  key={sol.id}
-                  className="text-[#F7F6F2]/75 text-sm flex items-center gap-2"
-                >
-                  <Compass className="h-3.5 w-3.5 text-[#D1B055] shrink-0" />
-                  <span>{sol.title}</span>
+                <li key={sol.id}>
+                  <Link
+                    href={`/solutions/${sol.id}`}
+                    className="text-[#F7F6F2]/75 hover:text-[#11B5CA] text-sm flex items-center gap-2 transition-colors"
+                  >
+                    <Compass className="h-3.5 w-3.5 text-[#D1B055] shrink-0" />
+                    <span>{sol.title}</span>
+                  </Link>
                 </li>
               ))}
             </ul>

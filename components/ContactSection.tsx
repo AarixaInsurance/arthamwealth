@@ -22,6 +22,11 @@ export default function ContactSection({ preselectedTopic }: ContactSectionProps
   useEffect(() => {
     if (preselectedTopic) {
       setForm((prev) => ({ ...prev, topic: preselectedTopic }))
+      return
+    }
+    const topicParam = new URLSearchParams(window.location.search).get('topic')
+    if (topicParam) {
+      setForm((prev) => ({ ...prev, topic: topicParam }))
     }
   }, [preselectedTopic])
 
