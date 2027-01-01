@@ -225,7 +225,6 @@ export default function ContactSection({ preselectedTopic }: ContactSectionProps
                     <option>Life, Health &amp; Asset Protection</option>
                     <option>Retirement</option>
                     <option>Child Education</option>
-                    <option>Partner Desk Onboarding</option>
                     <option>Client Portal Access</option>
                   </select>
                 </div>
@@ -243,7 +242,7 @@ export default function ContactSection({ preselectedTopic }: ContactSectionProps
                     className={`${inputCls} resize-none`}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Share your investment goals, folio review needs, or partner inquiry..."
+                    placeholder="Share your investment goals or folio review needs..."
                   />
                 </div>
               </div>
