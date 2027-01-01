@@ -106,7 +106,7 @@ export const SOLUTIONS: SolutionItem[] = [
   },
   {
     id: 'sip',
-    title: 'Systematic Investment Plans',
+    title: 'Systematic Investment Plans (SIP)',
     tagline: 'Automated Monthly Discipline for Long-Term Compounding',
     horizon: '5+ Years',
     idealFor: 'Salaried professionals, business owners, and young families building wealth monthly',
@@ -269,6 +269,88 @@ export const SOLUTIONS: SolutionItem[] = [
       'Review sum assured periodically after marriage, childbirth, or new home loans.',
     ],
   },
+  {
+    id: 'incometax-gst',
+    title: 'IncomeTax & GST Calculation Filing',
+    tagline: 'Streamlined Tax Computation, ITR & GST Return Filing Support',
+    horizon: 'Annual & Monthly Compliance',
+    idealFor: 'Salaried individuals, professionals, traders, and MSME businesses',
+    desc: 'Accurate income tax computation, ITR preparation, and timely GST calculation and return filing.',
+    overview:
+      'Keeping tax calculations and statutory filings organized protects both individuals and businesses from late fees and reconciliation gaps. We assist with Income Tax calculation and return filing alongside regular GST calculation, input reconciliation, and periodic GST return filing.',
+    highlights: ['ITR calculation & filing', 'Monthly / quarterly GST filing'],
+    keyPoints: [
+      {
+        title: 'Income Tax Computation & ITR',
+        detail: 'Prepare Form 16, capital gains statements, deduction schedules, and timely Income Tax Return filings.',
+      },
+      {
+        title: 'GST Calculation & Returns',
+        detail: 'Monthly and quarterly GSTR computation, output liability checks, and structured return filing.',
+      },
+      {
+        title: 'Capital Gains Alignment',
+        detail: 'Coordinate equity and mutual fund redemption statements cleanly with annual tax summaries.',
+      },
+      {
+        title: 'Calendar Discipline',
+        detail: 'Stay ahead of advance-tax installments and statutory due dates without last-minute rush.',
+      },
+    ],
+    considerations: [
+      'Keep bank statements, Form 26AS/AIS, and GST invoices reconciled ahead of filing cutoffs.',
+      'Applicable tax regimes and deductions depend on individual income structures and statutory rules.',
+    ],
+  },
+  {
+    id: 'loans',
+    title: 'Home, Project & Personal Loans',
+    tagline: 'Tailored Financing for Housing, Business Projects & Personal Needs',
+    horizon: '1 to 25 Years',
+    idealFor: 'Homebuyers, growing enterprises executing projects, and salaried/self-employed borrowers',
+    desc: 'Structured Home Loan, Project Loan, and Personal Loan assistance across banks and NBFCs.',
+    overview:
+      'Access the right credit facility without unnecessary paperwork bottlenecks. We facilitate Home Loans for residential purchases or balance transfers, Project Loans for business expansion and capital expenditure, and Personal Loans for short-term household milestones.',
+    highlights: ['Home & balance transfer loans', 'Project & personal financing'],
+    keyPoints: [
+      {
+        title: 'Home Loan',
+        detail: 'Competitive housing finance for new property purchase, construction, or rate-saving balance transfers.',
+      },
+      {
+        title: 'Project Loan',
+        detail: 'Term finance and working-capital project structuring for commercial expansion, machinery, and MSMEs.',
+      },
+      {
+        title: 'Personal Loan',
+        detail: 'Quick collateral-free personal financing for education, family events, or medical contingencies.',
+      },
+      {
+        title: 'End-to-End Documentation',
+        detail: 'Eligibility assessment, lender comparison, and sanction coordination through a single desk.',
+      },
+    ],
+    considerations: [
+      'Sanction terms, interest rates, and processing fees depend on lender underwriting and credit profile.',
+      'Keep EMIs balanced within comfortable monthly cash-flow ratios alongside ongoing SIP commitments.',
+    ],
+  },
+]
+
+export const CONTACT_TOPICS = [
+  'Mutual Funds',
+  'Systematic Investment Plans (SIP)',
+  'Hybrid & Dynamic Allocation',
+  'Retirement & SWP Income',
+  'Bonds & Corporate Deposits',
+  'Life, Health & Asset Protection',
+  'IncomeTax & GST Calculation Filing',
+  'Home Loan',
+  'Project Loan',
+  'Personal Loan',
+  'Retirement',
+  'Child Education',
+  'Client Portal Access',
 ]
 
 export const FOOTER_LEGAL_LINKS = [

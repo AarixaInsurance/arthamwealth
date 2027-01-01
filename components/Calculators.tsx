@@ -242,7 +242,7 @@ export default function Calculators({ onBuildPlan }: CalculatorsProps) {
 
               <button
                 type="button"
-                onClick={() => onBuildPlan('Systematic Investment Plans')}
+                onClick={() => onBuildPlan('Systematic Investment Plans (SIP)')}
                 className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
                 Start This Plan <ArrowRight className="h-4 w-4" />

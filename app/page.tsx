@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Navbar from '@/components/Navbar'
+import MarketTicker from '@/components/MarketTicker'
 import Hero from '@/components/Hero'
 import StoryChapters from '@/components/StoryChapters'
 import Solutions from '@/components/Solutions'
@@ -26,6 +27,8 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#F7F6F2] text-[#133155]">
       <Navbar />
+
+      <MarketTicker />
 
       <Hero
         onStartJourney={() => jumpToContact()}

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { Mail, Phone, MapPin, ArrowRight, Loader2, CheckCircle2, UserCheck } from 'lucide-react'
-import { BRAND } from '@/lib/constants'
+import { BRAND, CONTACT_TOPICS } from '@/lib/constants'
 
 interface ContactSectionProps {
   preselectedTopic?: string
@@ -217,15 +217,11 @@ export default function ContactSection({ preselectedTopic }: ContactSectionProps
                     value={form.topic}
                     onChange={(e) => setForm({ ...form, topic: e.target.value })}
                   >
-                    <option>Mutual Funds</option>
-                    <option>Systematic Investment Plans</option>
-                    <option>Hybrid &amp; Dynamic Allocation</option>
-                    <option>Retirement &amp; SWP Income</option>
-                    <option>Bonds &amp; Corporate Deposits</option>
-                    <option>Life, Health &amp; Asset Protection</option>
-                    <option>Retirement</option>
-                    <option>Child Education</option>
-                    <option>Client Portal Access</option>
+                    {CONTACT_TOPICS.map((topic) => (
+                      <option key={topic} value={topic}>
+                        {topic}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="md:col-span-2">

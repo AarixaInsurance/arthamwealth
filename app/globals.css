@@ -93,6 +93,23 @@ h1, h2, h3, h4, .font-serif {
   animation: floatSlow 7s ease-in-out infinite;
 }
 
+@keyframes marketMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.market-marquee-track {
+  animation: marketMarquee 36s linear infinite;
+}
+
+.market-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }

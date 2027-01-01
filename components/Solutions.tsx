@@ -7,11 +7,23 @@ import {
   Clock,
   Landmark,
   ShieldCheck,
+  FileSpreadsheet,
+  Building2,
   ArrowRight,
+  ArrowUpRight,
 } from 'lucide-react'
-import { SOLUTIONS } from '@/lib/constants'
+import { BRAND, SOLUTIONS } from '@/lib/constants'
 
-const ICONS = [TrendingUp, PiggyBank, Layers, Clock, Landmark, ShieldCheck]
+const ICONS = [
+  TrendingUp,
+  PiggyBank,
+  Layers,
+  Clock,
+  Landmark,
+  ShieldCheck,
+  FileSpreadsheet,
+  Building2,
+]
 
 export default function Solutions() {
   return (
@@ -34,20 +46,26 @@ export default function Solutions() {
           </div>
           <div className="lg:col-span-5">
             <p className="text-base text-[#F7F6F2]/80 leading-relaxed">
-              Mutual fund distribution, goal-based SIPs, fixed income, and family risk
-              protection — select any card to see more details.
+              Mutual fund distribution, SIPs, fixed income, protection, tax filing, and
+              financing — select any card to see more details.
             </p>
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#F7F6F2]/15">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#F7F6F2]/15">
           {SOLUTIONS.map((sol, idx) => {
             const Icon = ICONS[idx % ICONS.length]
+            const portalCtaLabel =
+              sol.id === 'mutual-funds'
+                ? 'Invest Now'
+                : sol.id === 'sip'
+                  ? 'Start SIP'
+                  : null
+
             return (
-              <Link
+              <div
                 key={sol.id}
-                href={`/solutions/${sol.id}`}
-                className="text-left group bg-[#0B223D] p-8 lg:p-10 hover:bg-[#133155] transition-colors duration-300 flex flex-col justify-between"
+                className="group bg-[#0B223D] p-8 hover:bg-[#133155] transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
                   <Icon
@@ -55,7 +73,12 @@ export default function Solutions() {
                     strokeWidth={1.5}
                   />
                   <h3 className="mt-5 font-serif text-2xl lg:text-3xl leading-tight text-[#F7F6F2]">
-                    {sol.title}
+                    <Link
+                      href={`/solutions/${sol.id}`}
+                      className="hover:text-[#11B5CA] transition-colors"
+                    >
+                      {sol.title}
+                    </Link>
                   </h3>
                   <p className="mt-3 text-sm text-[#F7F6F2]/75 leading-relaxed">{sol.desc}</p>
                   <ul className="mt-4 space-y-1.5">
@@ -67,10 +90,29 @@ export default function Solutions() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-6 text-xs uppercase tracking-[0.18em] text-[#11B5CA] group-hover:text-[#D1B055] transition-colors flex items-center gap-1.5 font-semibold">
-                  See more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+
+                <div className="mt-7 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`/solutions/${sol.id}`}
+                    className="text-xs uppercase tracking-[0.16em] text-[#11B5CA] hover:text-[#D1B055] transition-colors inline-flex items-center gap-1.5 font-semibold"
+                  >
+                    See more
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+
+                  {portalCtaLabel && (
+                    <a
+                      href={BRAND.clientPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors"
+                    >
+                      {portalCtaLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
-              </Link>
+              </div>
             )
           })}
         </div>

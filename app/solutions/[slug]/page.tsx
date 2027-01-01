@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Calculator,
   CheckCircle2,
   Clock,
@@ -13,7 +14,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { SOLUTIONS } from '@/lib/constants'
+import { BRAND, SOLUTIONS } from '@/lib/constants'
 
 export function generateStaticParams() {
   return SOLUTIONS.map((sol) => ({ slug: sol.id }))
@@ -156,8 +157,21 @@ export default function SolutionDetailPage({
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
+              {(solution.id === 'mutual-funds' || solution.id === 'sip') && (
+                <a
+                  href={BRAND.clientPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1A96A6] hover:bg-[#147A88] text-white px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+                >
+                  {solution.id === 'mutual-funds' ? 'Invest Now' : 'Start SIP'}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
               <Link
-                href={`/?topic=${encodeURIComponent(solution.title)}#contact`}
+                href={`/?topic=${encodeURIComponent(
+                  solution.id === 'loans' ? 'Home Loan' : solution.title
+                )}#contact`}
                 className="inline-flex items-center gap-2 rounded-full bg-[#C9A23F] hover:bg-[#D1B055] text-[#0B223D] px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] transition-colors"
               >
                 Request Callback
