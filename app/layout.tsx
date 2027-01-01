@@ -18,13 +18,12 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Artham Wealth | AMFI Registered Mutual Fund Distributor (ARN-99986)',
+  title: 'Artham Wealth | Charting Wealth. Securing Legacies.',
   description:
-    'Artham Wealth — AMFI Registered Mutual Fund Distributor (ARN-99986 | EUIN: E120107) offering goal-based SIP planning, mutual fund distribution, retirement SWP, fixed income, and protection solutions.',
+    'Artham Wealth — AMFI Registered Mutual Fund Distributor offering goal-based SIP planning, mutual fund distribution, retirement SWP, fixed income, and protection solutions.',
   keywords: [
     'Artham Wealth',
     'Mutual Fund Distributor',
-    'ARN-99986',
     'SIP Planning',
     'SWP Income',
     'Bonds and Corporate FDs',

@@ -49,7 +49,7 @@ export default function Hero({ onStartJourney, onExploreSolutions }: HeroProps) 
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-12 pt-16 pb-20 lg:pt-24 lg:pb-24">
         <p className="eyebrow text-[#11B5CA]">
-          AMFI Registered Mutual Fund Distributor · {BRAND.arn} · EUIN {BRAND.euin}
+          Wealth Distribution · Goal Planning · Risk Protection
         </p>
 
         <h1 className="mt-6 font-serif text-[clamp(2.7rem,6.4vw,5.8rem)] leading-[0.96] tracking-tight max-w-5xl text-[#F7F6F2]">

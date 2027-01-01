@@ -24,8 +24,8 @@ export const NAV_LINKS = [
 ]
 
 export const HERO_STATS = [
-  { k: 'ARN-99986', v: 'AMFI Registered MFD' },
-  { k: 'E120107', v: 'EUIN Identifier' },
+  { k: 'AMFI Reg.', v: 'Mutual Fund Distributor' },
+  { k: 'Goal-First', v: 'SIP & SWP Planning' },
   { k: 'Kolkata', v: 'Rajdanga Distribution Desk' },
   { k: 'Paperless', v: 'Digital Onboarding & SIPs' },
 ]
@@ -47,7 +47,7 @@ export const PROCESS_CHAPTERS = [
     n: '03',
     title: 'Paperless Execution',
     caption: 'Seamless Setup',
-    body: 'Fast digital KYC, e-Mandate SIP registration, and consolidated folio execution under ARN-99986.',
+    body: 'Fast digital KYC, e-Mandate SIP registration, and consolidated folio execution.',
   },
   {
     n: '04',
